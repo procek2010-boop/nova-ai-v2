@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nova AI — Liquid Glass Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-anim-scale="1">
+
+  <!-- AMBIENT MESH GRADIENT BACKGROUND -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- 1. LAYAR LOGIN & BUAT AKUN -->
+  <section id="auth-screen" class="screen active">
+    <div class="glass-card auth-card">
+      <div class="nova-logo-badge">✦</div>
+      <h1 class="brand-title">Nova AI</h1>
+      <p class="brand-subtitle">Asisten kecerdasan buatan minimalis dengan antarmuka Liquid Glass.</p>
+
+      <!-- Tab Switcher Login / Daftar -->
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" type="button">Masuk</button>
+        <button id="tab-register" class="auth-tab" type="button">Buat Akun</button>
+      </div>
+
+      <!-- Form Auth -->
+      <form id="auth-form" class="auth-form">
+        <div id="group-name" class="input-group hidden">
+          <label for="auth-name">Nama Lengkap</label>
+          <input type="text" id="auth-name" class="glass-input" placeholder="Contoh: Faizh" />
+        </div>
+
+        <div class="input-group">
+          <label for="auth-email">Alamat Email</label>
+          <input type="email" id="auth-email" class="glass-input" placeholder="nama@gmail.com" required />
+        </div>
+
+        <div class="input-group">
+          <label for="auth-password">Kata Sandi</label>
+          <input type="password" id="auth-password" class="glass-input" placeholder="Minimal 4 karakter" required />
+        </div>
+
+        <p id="auth-error" class="auth-error hidden"></p>
+
+        <button type="submit" id="btn-auth-submit" class="glass-btn primary-auth-btn">
+          Masuk ke Nova AI
+        </button>
+      </form>
+
+      <p class="auth-note">Gunakan email Developer untuk membuka akses penuh & God Mode.</p>
+    </div>
+  </section>
+
+  <!-- 2. LAYAR BANNED -->
+  <section id="banned-screen" class="screen hidden">
+    <div class="glass-card auth-card banned-card">
+      <div class="banned-icon">✕</div>
+      <h2>Akses Ditangguhkan</h2>
+      <p>Akun ini telah diblokir dari layanan Nova AI oleh Developer.</p>
+      <button id="btn-banned-logout" class="glass-btn full-width" style="margin-top: 18px;">Kembali ke Login</button>
+    </div>
+  </section>
+
+  <!-- 3. LAYAR UTAMA APLIKASI -->
+  <main id="app-screen" class="screen hidden">
+
+    <!-- HEADER & NOVA DYNAMIC ISLAND -->
+    <header class="top-bar">
+      <button id="btn-open-sidebar" class="icon-glass-btn" aria-label="Buka Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+
+      <!-- DYNAMIC ISLAND -->
+      <div id="dynamic-island" class="dynamic-island" data-state="idle">
+        <div class="island-pill" id="island-trigger">
+          <span class="island-dot"></span>
+          <span id="island-title">Nova Lite</span>
+          <svg class="island-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+
+        <!-- Dropdown Model Selector -->
+        <div class="island-menu" id="island-menu">
+          <div class="island-section-label">Model Gratis</div>
+          <button class="model-option active" data-model="Nova Lite" data-tier="free">
+            <div>
+              <strong>Nova Lite</strong>
+              <span>Cepat & ringan (Gemini)</span>
+            </div>
+            <span class="badge free">Gratis</span>
+          </button>
+
+          <div class="island-section-label">Model Nova Pro</div>
+          <button class="model-option" data-model="Nova Pro" data-tier="pro">
+            <div>
+              <strong>Nova Pro</strong>
+              <span>Analisis mendalam (Gemini)</span>
+            </div>
+            <span class="badge pro">Pro</span>
+          </button>
+          <button class="model-option" data-model="Nova Llama" data-tier="pro">
+            <div>
+              <strong>Nova Llama</strong>
+              <span>Respons kilat 70B (Groq)</span>
+            </div>
+            <span class="badge pro">Pro</span>
+          </button>
+          <button class="model-option" data-model="Nova Code" data-tier="pro">
+            <div>
+              <strong>Nova Code</strong>
+              <span>Spesialis koding (Groq)</span>
+            </div>
+            <span class="badge pro">Pro</span>
+          </button>
+          <button class="model-option" data-model="Nova Ultra" data-tier="pro">
+            <div>
+              <strong>Nova Ultra</strong>
+              <span>Penalaran kompleks (Groq)</span>
+            </div>
+            <span class="badge pro">Pro</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-new-chat" class="icon-glass-btn" aria-label="Obrolan Baru">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </header>
+
+    <!-- AREA OBROLAN -->
+    <div id="chat-container" class="chat-container">
+      <div id="welcome-view" class="welcome-view">
+        <div class="welcome-orb">✦</div>
+        <h2 id="greeting-text">Selamat pagi</h2>
+        <p class="welcome-hint">Pilih topik cepat atau tulis pesan di bawah untuk memulai.</p>
+
+        <div class="quick-cards">
+          <button class="q-card" data-prompt="Bantu saya merancang ide aplikasi modern yang berguna sehari-hari.">
+            <strong>Ide Kreatif</strong>
+            <span>Rancang konsep proyek baru</span>
+          </button>
+          <button class="q-card" data-prompt="Buatkan kode HTML dan CSS tombol efek kaca (glassmorphism) yang bersih.">
+            <strong>Bantuan Kode</strong>
+            <span>Tulis & rapikan skrip</span>
+          </button>
+          <button class="q-card" data-prompt="Jelaskan konsep fisika kuantum dengan bahasa sederhana seperti bercerita.">
+            <strong>Belajar Cepat</strong>
+            <span>Pahami topik rumit</span>
+          </button>
+          <button class="q-card" data-prompt="Buatkan jadwal harian produktif dari pagi sampai malam yang seimbang.">
+            <strong>Atur Jadwal</strong>
+            <span>Susun rencana harian</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="messages-list" class="messages-list"></div>
+    </div>
+
+    <!-- MENU KONTEKS TEKAN LAMA / KLIK KANAN -->
+    <div id="context-menu" class="context-menu hidden">
+      <button data-action="copy">Salin</button>
+      <button data-action="edit">Edit</button>
+      <button data-action="regenerate">Ulangi</button>
+      <button data-action="delete" class="danger">Hapus</button>
+    </div>
+
+    <!-- INPUT BAR BAWAH -->
+    <footer class="input-dock">
+      <div class="glass-input-wrapper">
+        <textarea id="chat-input" rows="1" placeholder="Tulis pesan untuk Nova..."></textarea>
+        <button id="btn-send-stop" class="send-stop-btn" data-mode="send" aria-label="Kirim">
+          <svg class="icon-send" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span class="icon-stop"></span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- SIDEBAR SLIDE-OVER -->
+  <div id="sidebar-backdrop" class="backdrop hidden"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-profile">
+        <div class="avatar" id="user-avatar">U</div>
+        <div class="user-meta">
+          <strong id="user-name">Pengguna</strong>
+          <span id="user-role-badge" class="role-badge member">Member</span>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" class="icon-glass-btn small">✕</button>
+    </div>
+
+    <div class="sidebar-scroll">
+      <div class="sidebar-section">
+        <div class="section-title">Status & Langganan</div>
+        <div class="glass-panel info-panel">
+          <div class="row-between">
+            <span>Cooldown Chat</span>
+            <strong id="cooldown-display">Siap Digunakan</strong>
+          </div>
+          <button id="btn-open-upgrade" class="glass-btn accent full-width">Upgrade ke Nova Pro</button>
+        </div>
+      </div>
+
+      <div id="dev-entry" class="sidebar-section hidden">
+        <div class="section-title">Akses Developer</div>
+        <button id="btn-open-godmode" class="glass-btn dev-btn full-width">✦ Buka Panel God Mode</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Pengaturan Antarmuka</div>
+        <div class="glass-panel">
+          <div class="row-between">
+            <label for="anim-scale-slider">Skala Animasi</label>
+            <strong id="anim-scale-label">1.0x</strong>
+          </div>
+          <input type="range" id="anim-scale-slider" min="0" max="2" step="0.25" value="1" />
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Custom System Prompt</div>
+        <textarea id="custom-prompt-input" class="glass-textarea" rows="3" placeholder="Contoh: Jawab selalu dengan ringkas dan gunakan bahasa santai..."></textarea>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">Riwayat Obrolan</div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <button id="btn-logout" class="glass-btn full-width" style="color: var(--danger); border-color: rgba(255,94,126,0.3);">Keluar Akun (Logout)</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL UPGRADE PRO & REDEEM -->
+  <div id="upgrade-modal" class="modal-overlay hidden">
+    <div class="glass-card modal-card">
+      <div class="row-between">
+        <h3>Nova Pro (30 Hari)</h3>
+        <button class="icon-glass-btn small modal-close" data-close="upgrade-modal">✕</button>
+      </div>
+      <p class="modal-desc">Buka akses penuh ke <strong>Nova Pro, Nova Llama, Nova Code, dan Nova Ultra</strong>.</p>
+
+      <div class="payment-box">
+        <span class="pay-label">Transfer GoPay ke Nomor:</span>
+        <div class="row-between">
+          <strong id="gopay-number" class="gopay-num">0857-7535-1669</strong>
+          <button id="btn-copy-gopay" class="glass-btn small">Salin</button>
+        </div>
+        <span class="pay-note">Setelah transfer, kirim bukti ke Developer untuk mendapatkan Kode Redeem 30 hari.</span>
+      </div>
+
+      <div class="redeem-box">
+        <label for="redeem-code-input">Punya Kode Redeem?</label>
+        <div class="redeem-row">
+          <input type="text" id="redeem-code-input" class="glass-input" placeholder="NOVA-XXXX-XXXX" />
+          <button id="btn-redeem-submit" class="glass-btn accent">Aktifkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GOD MODE (KHUSUS DEVELOPER) -->
+  <div id="godmode-modal" class="modal-overlay hidden">
+    <div class="glass-card modal-card">
+      <div class="row-between">
+        <h3>✦ Developer God Mode</h3>
+        <button class="icon-glass-btn small modal-close" data-close="godmode-modal">✕</button>
+      </div>
+      <p class="modal-desc">Kontrol penuh akun Developer: Tanpa cooldown & akses semua model.</p>
+
+      <div class="dev-block">
+        <label>Generator Kode Redeem Pro (30 Hari)</label>
+        <div class="redeem-row">
+          <button id="btn-gen-code" class="glass-btn accent full-width">Buat Kode Baru</button>
+        </div>
+        <div id="generated-code-output" class="code-output">Belum ada kode dibuat</div>
+      </div>
+
+      <div class="dev-block">
+        <label>Kelola Blokir Pengguna (Ban / Unban Email)</label>
+        <div class="redeem-row">
+          <input type="email" id="ban-target-input" class="glass-input" placeholder="email.user@gmail.com" />
+          <button id="btn-toggle-ban" class="glass-btn danger-btn">Ban / Unban</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
